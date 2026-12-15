@@ -2,6 +2,7 @@
 
 | Document | Read it for |
 |---|---|
+| [setup.md](setup.md) | Preparing a new workstation or git worktree |
 | [architecture.md](architecture.md) | How the pipeline, Core and each front end work, and why |
 | [command-palette.md](command-palette.md) | Building, deploying and debugging the Command Palette extension |
 | [flow-publishing.md](flow-publishing.md) | Releasing the Flow plugin and submitting it to the plugin store |

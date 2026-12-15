@@ -7,6 +7,7 @@ this file keeps only what breaks silently.
 ## Commands
 
 ```powershell
+.\scripts\setup.ps1               # fresh clone or new worktree: restore NuGet, npm ci, build (-SkipBuild)
 dotnet build Ludex.sln -c Release   # Core + Flow plugin + Command Palette extension
 .\scripts\deploy.ps1                # publish + install the Flow plugin, restart Flow (-NoRestart to skip)
 .\scripts\make-icons.ps1            # Flow's Images/*.png from Segoe Fluent Icons glyphs
