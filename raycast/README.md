@@ -51,15 +51,15 @@ Downloads the Ludusavi Manifest from GitHub again and rebuilds the index. Use it
 | ---------------- | --------------------------------------------- |
 | Steam            | Registry + `libraryfolders.vdf`               |
 | GOG              | Registry                                      |
-| Epic Games       | Launcher manifests (`%ProgramData%\Epic\...`) |
+| Epic Games       | Launcher install log or manifests             |
 | Xbox / Game Pass | `%LOCALAPPDATA%\Packages\...`                 |
 
 ## How it works
 
 1. On first launch, the Ludusavi Manifest (about 16 MB of YAML, roughly 19,000 entries) is streamed straight to disk, so it never sits in memory.
 2. The manifest is parsed line by line into a compact JSON index, filtered to the current OS to keep it small. The index lives in Raycast's support directory and is reused for 7 days. If an update fails, for example offline, the last index keeps working.
-3. Installed games are found by reading each store's own files: `.acf` for Steam, the registry for GOG, JSON manifests for Epic and package folders for Xbox.
-4. Detected games are matched against the index by store ID first, then by normalized name.
+3. Installed games are found by reading each store's own files: `.acf` for Steam, the registry for GOG, the launcher's install log (or the old JSON manifests) for Epic and package folders for Xbox.
+4. Detected games are matched against the index by store ID first, then by normalized name, ignoring a ": … Edition" suffix if the full name is unknown.
 5. Save and config paths are resolved by expanding the Ludusavi path variables (`<home>`, `<winAppData>`, `<winLocalAppData>` and so on) and checking whether they exist on disk.
 
 ## Path variables

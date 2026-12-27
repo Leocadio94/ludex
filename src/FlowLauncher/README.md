@@ -101,8 +101,8 @@ served from memory, and the database refreshes itself on the interval above.
 
 ## How it works
 
-1. Detect. Read each store's own metadata: Steam `.acf` files, the GOG and Xbox registries and Epic's JSON
-   manifests. No PowerShell, and no store client has to be running.
+1. Detect. Read each store's own metadata: Steam `.acf` files, the GOG and Xbox registries and the Epic
+   launcher's install log or manifests. No PowerShell, and no store client has to be running.
 2. Index. Download the Ludusavi manifest and parse it into a compact on-disk index, filtered to Windows.
 3. Match. Join detected games to the manifest by store ID, then by name.
 4. Resolve. Turn manifest path templates (`<winAppData>`, `<home>`, `<base>` and so on) into real folders on

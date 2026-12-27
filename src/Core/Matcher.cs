@@ -148,7 +148,20 @@ public static class Matcher
                 return gogName;
         }
 
-        return byNormalizedName.GetValueOrDefault(NormalizeName(game.Name));
+        return byNormalizedName.GetValueOrDefault(NormalizeName(game.Name))
+            ?? (WithoutEdition(game.Name) is { } baseName
+                ? byNormalizedName.GetValueOrDefault(NormalizeName(baseName))
+                : null);
+    }
+
+    // Stores sell "Game: Some Edition" where the manifest only knows "Game".
+    private static string? WithoutEdition(string name)
+    {
+        if (!name.EndsWith(" Edition", StringComparison.OrdinalIgnoreCase)) return null;
+
+        var separator = new[] { ":", " - ", " \u2013 ", " \u2014 " }
+            .Max(s => name.LastIndexOf(s, StringComparison.Ordinal));
+        return separator > 0 ? name[..separator] : null;
     }
 
     private static bool PathExists(string p)

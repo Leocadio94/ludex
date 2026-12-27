@@ -35,6 +35,8 @@ How it fits together: [docs/architecture.md](docs/architecture.md), [docs/decisi
 - **Wildcard fallback applies only to the final path segment.** A wildcard in the middle gets none, or a shared
   root like Steam's `userdata` would appear for every game.
 - **Xbox detection reads the registry**, never `Get-AppxPackage` (tens of seconds).
+- **Epic's `installations.jsonl` is an append log**: the last line per `installationId` wins, and names come from
+  the catalog cache. See [docs/architecture.md](docs/architecture.md).
 - **Index property names are single letters** (~14.5k entries); the manifest is streamed to disk entry by entry,
   never materialized.
 - **Flow Alphabetical sort** needs `AddSelectedCount = false`, or Flow re-sorts equal scores by usage.
