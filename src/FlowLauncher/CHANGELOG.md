@@ -3,7 +3,7 @@
 Flow Launcher plugin. Format: [Keep a Changelog](https://keepachangelog.com). The version is `Version` in
 `plugin.json`.
 
-## [Unreleased]
+## [1.0.1] - Unreleased
 
 ### Fixed
 - A save path with `<storeGameId>` no longer lists other games' folders (such as Steam's `userdata`); the path uses the detected store ID and is skipped when there is none.
