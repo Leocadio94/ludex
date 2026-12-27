@@ -7,9 +7,11 @@ respect. Source: [Flow.Launcher.PluginsManifest](https://github.com/Flow-Launche
 ## Release
 
 1. Bump `Version` in `src/FlowLauncher/plugin.json` and in `Flow.Launcher.Plugin.Ludex.csproj`, and move the
-   Unreleased entries of `src/FlowLauncher/CHANGELOG.md` under the new version.
+   Unreleased entries of `src/FlowLauncher/CHANGELOG.md` under the new version, dated on the day of the tag.
 2. Tag the commit `vX.Y.Z` and push the tag. `.github/workflows/release-flow.yml` builds the plugin, fails if the
    tag differs from `plugin.json` Version, and attaches `Flow.Launcher.Plugin.Ludex-X.Y.Z.zip` to a GitHub release.
+3. Once the release exists, point the `pm install` link in `README.md`, `README.pt-BR.md` and
+   `src/FlowLauncher/README.md` at it. Earlier than that the link is broken.
 
 ## Constraints from the store updater
 

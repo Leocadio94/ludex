@@ -87,15 +87,14 @@ None of them is in a store yet. Flow Launcher has a published release, and the R
 
 ## Install
 
-Ludex is not in any store yet. Until it is:
-
-- **Flow Launcher**: type this in Flow, then use `lx`.
+- **Raycast**: install [Ludex from the Raycast Store](https://www.raycast.com/Zeocadio/ludex).
+- **Flow Launcher**: not in the plugin store yet. Type this in Flow, then use `lx`.
 
   ```
   pm install https://github.com/Leocadio94/ludex/releases/download/v1.0.0/Flow.Launcher.Plugin.Ludex-1.0.0.zip
   ```
 
-- **Command Palette** and **Raycast**: [build from source](#build-from-source).
+- **Command Palette**: not published yet, [build from source](#build-from-source).
 
 ## Build from source
 
