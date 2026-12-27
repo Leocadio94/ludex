@@ -31,3 +31,4 @@ All notable changes to Ludex as a whole. Each launcher also keeps its own log:
 - Epic games are detected again after the Epic Games Launcher rewrite, which moved its install data.
 - A game sold as "Name: … Edition" now finds the save folders listed under "Name".
 - Command Palette: searching the installed games matches game names only, no longer the text under them.
+- The banner on the Raycast Store page did not load in dark mode.

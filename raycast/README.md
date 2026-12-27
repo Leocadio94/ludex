@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/banner-dark.png">
-  <img alt="Ludex: launch games and open their save, config and install folders" src="media/banner-light.png" width="720">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Leocadio94/ludex/main/raycast/media/banner-dark.png">
+  <img alt="Ludex: launch games and open their save, config and install folders" src="https://raw.githubusercontent.com/Leocadio94/ludex/main/raycast/media/banner-light.png" width="720">
 </picture>
 
 <br>
