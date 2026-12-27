@@ -87,7 +87,8 @@ Two behaviours that matter:
   would be surfaced for every game.
 
 **`Matcher.cs`** — store ID first (Steam appid → `steamId`, GOG productId → `gogId`), then
-normalized-name fallback. Filters each file entry by OS and by `StoreAliases` (Xbox games
+normalized-name fallback, then the name without a `: … Edition` suffix (Epic sells "Sea of Stars: Sunset Edition",
+the manifest only knows "Sea of Stars"; an exact name always wins). Filters each file entry by OS and by `StoreAliases` (Xbox games
 appear as `microsoft` in the manifest). Games with no manifest match are kept when
 `Settings.ShowUnmatchedGames` is on, carrying only their install folder.
 
@@ -99,8 +100,13 @@ dropped rather than failing the rest. Result cached to `installed-games.json`, 1
 |---|---|
 | Steam | `HKCU\SOFTWARE\Valve\Steam` → `libraryfolders.vdf` → `appmanifest_*.acf` (`Vdf.cs`) |
 | GOG | `HKLM\SOFTWARE\WOW6432Node\GOG.com\Games` |
-| Epic | `%PROGRAMDATA%\Epic\EpicGamesLauncher\Data\Manifests\*.item` |
+| Epic | `%LOCALAPPDATA%\com.epicgames.eglv2\installations.jsonl`, names from `cache\prod\catalog-cache.json`; without the log, the old launcher's `%PROGRAMDATA%\Epic\EpicGamesLauncher\Data\Manifests\*.item` |
 | Xbox | AppModel package registry filtered to packages carrying `MicrosoftGame.config`, merged by name with `<drive>:\XboxGames\*\Content` |
+
+Epic's `installations.jsonl` is an append log: the last line for an `installationId` wins, and it may be a
+`deleted` tombstone or an install still in progress (`complete: false`). It has no game names, so those come from
+the launcher's catalog cache by `itemId`, falling back to the folder name. When the log exists the `.item` folder
+is ignored: the new launcher takes over the old installs, so leftover manifests would list removed games.
 
 Xbox is the one worth knowing about: the obvious implementation shells out to
 `Get-AppxPackage`, which takes tens of seconds. The registry path runs in well under one
@@ -112,7 +118,7 @@ disk — no network calls, no icon extraction of our own:
 |---|---|
 | Steam | `appcache\librarycache\<appid>\` — the client icon is stored under its content hash, so it is found by shape (40 hex chars), falling back to `logo.png` / `header.jpg` |
 | GOG | `goggame-<productid>.ico` in the install folder |
-| Epic | the `LaunchExecutable` from the .item manifest — Flow extracts the embedded icon itself |
+| Epic | the launch executable named by the install log or `.item` manifest — Flow extracts the embedded icon itself |
 | Xbox | `AppxManifest.xml` → `VisualElements/@Square150x150Logo`, resolved through its `.scale-*` variants; `Properties/Logo` is only a 50x50 store logo |
 
 They also resolve `InstalledGame.LaunchTarget`, consumed by `GameLauncher`:
@@ -120,7 +126,7 @@ They also resolve `InstalledGame.LaunchTarget`, consumed by `GameLauncher`:
 |---|---|
 | Steam | `steam://rungameid/<appid>` |
 | GOG | primary `FileTask` from `goggame-<id>.info` — runs without Galaxy |
-| Epic | `com.epicgames.launcher://apps/<AppName>?action=launch&silent=true` — keyed on `AppName`, not the `CatalogItemId` used for matching |
+| Epic | `com.epicgames.launcher://apps/<namespace>:<itemId>:<artifactId>?action=launch`; old manifests use `apps/<AppName>?action=launch&silent=true` |
 | Xbox | `shell:appsFolder\<PackageFamilyName>!<AppId>`, family name derived from the package full name by keeping the first and last underscore-separated segments |
 
 `shell:` targets go through `explorer.exe`; ShellExecute does not understand them directly.

@@ -28,3 +28,5 @@ All notable changes to Ludex as a whole. Each launcher also keeps its own log:
 - Refresh progress and result are shown inside the Flow Launcher list instead of a dialog that stole focus.
 - A save path with `<storeGameId>` no longer lists other games' folders (such as Steam's `userdata`) in any launcher.
 - Raycast: a failed launch, load or download shows an error with a retry; the last database keeps working offline; refreshes no longer write over each other, and refreshing an open list shows its progress in a toast instead of re-rendering the list.
+- Epic games are detected again after the Epic Games Launcher rewrite, which moved its install data.
+- A game sold as "Name: … Edition" now finds the save folders listed under "Name".
