@@ -93,15 +93,14 @@ Nenhuma delas está em uma loja ainda. O Flow Launcher já tem uma versão publi
 
 ## Instalação
 
-O Ludex ainda não está em nenhuma loja. Por enquanto:
-
-- **Flow Launcher**: digite isto no Flow e depois use `lx`.
+- **Raycast**: instale o [Ludex pela Raycast Store](https://www.raycast.com/Zeocadio/ludex).
+- **Flow Launcher**: ainda não está na loja de plugins. Digite isto no Flow e depois use `lx`.
 
   ```
   pm install https://github.com/Leocadio94/ludex/releases/download/v1.0.0/Flow.Launcher.Plugin.Ludex-1.0.0.zip
   ```
 
-- **Command Palette** e **Raycast**: [compile a partir do código-fonte](#compilar-a-partir-do-código-fonte).
+- **Command Palette**: ainda não publicado, [compile a partir do código-fonte](#compilar-a-partir-do-código-fonte).
 
 ## Compilar a partir do código-fonte
 

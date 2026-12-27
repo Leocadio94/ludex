@@ -2,14 +2,15 @@
 
 Open items that are not part of the current phase. Move each to an issue once someone owns it.
 
-- **README install section**: when a store publishes Ludex, rewrite "Install" in `README.md` and `README.pt-BR.md`
-  with that store's steps and keep "Build from source" for contributors.
-- **Raycast Store**: submitted as [raycast/extensions#33081](https://github.com/raycast/extensions/pull/33081),
-  marked ready for review. Answer review comments; each fix is another `npm run publish`, which updates the same
-  pull request. Once merged, rewrite the Raycast row of "Install" in the READMEs.
-- **Raycast details pane (after publish)**: show each game's paths in a `List.Item.Detail`, with the home folder as
+- **README install section**: Raycast is in its store. When Flow Launcher or Command Palette publishes Ludex, rewrite
+  that row of "Install" in `README.md` and `README.pt-BR.md`, and the "Installation" section of the launcher's README.
+- **Raycast update**: the published extension (2026-11-11) lists no Epic games. The fix and its changelog entry are
+  ready: run `npm run publish` in `raycast`. If lint reports Prettier errors on Windows, the checkout has CRLF line
+  endings: `npx prettier --write src`.
+- **Raycast details pane**: show each game's paths in a `List.Item.Detail`, with the home folder as
   `%USERPROFILE%` so screenshots do not leak the Windows user name.
-- **Command Palette publishing**: only the Microsoft Store works today. Command Palette finds extensions through 
+- **Command Palette publishing**: the first version is still to be published. Only the Microsoft Store works today.
+  Command Palette finds extensions through 
   `AppExtensionCatalog`, so it needs package identity; an Inno Setup EXE that only writes the CLSID is never 
   discovered (tested on PowerToys 0.102.3001: nothing shows up; [PowerToys#38273]
   (https://github.com/microsoft/PowerToys/issues/38273) and [#44442](https://github.com/microsoft/PowerToys/issues/44442)
@@ -19,9 +20,12 @@ Open items that are not part of the current phase. Move each to an issue once so
   Center values, build the x64 MSIX (add ARM64 only if it can be tested), submit, then add the gallery entry with an 
   `msstore` install source (pull request to `microsoft/CmdPal-Extensions`: `extension.json` and an icon; a Microsoft 
   CLA is required). Revisit WinGet when Command Palette supports unpackaged extensions.
-- **Flow Launcher publishing**: ready to release. Push the tag `v1.0.0`, check the release zip, then open the
-  manifest pull request. Steps and constraints: [flow-publishing.md](flow-publishing.md). Afterwards, rewrite
-  "Install" in the READMEs.
+- **Flow Launcher publishing**: `v1.0.0` is released and the store submission
+  ([Flow.Launcher.PluginsManifest#804](https://github.com/Flow-Launcher/Flow.Launcher.PluginsManifest/pull/804)) is
+  approved, waiting to be merged. `1.0.1`, with the Epic fix, is prepared but not tagged: see
+  [flow-publishing.md](flow-publishing.md).
+- **Epic updates (unchecked)**: it is unknown how `installations.jsonl` marks a game while it updates. If the entry
+  says `complete: false`, the game is hidden until the update ends.
 - **Raycast publish automation (idea)**: release the Raycast extension from a workflow on a tag. `npm run publish`
   authenticates with a GitHub device code in a terminal; check whether the CLI accepts a token, and whether a
   pull request to `raycast/extensions` can be updated from CI.
