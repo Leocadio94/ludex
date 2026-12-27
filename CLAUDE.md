@@ -18,6 +18,13 @@ Flow holds the plugin DLL open, so `deploy.ps1` stops it first. Flow logs: `%APP
 The Command Palette extension must be **deployed from Visual Studio** (Debug | x64), then `Reload`:
 see [docs/command-palette.md](docs/command-palette.md).
 
+## Git workflow
+
+- Never commit to `main`. Work on a branch named after the commit type (`fix/…`, `feat/…`, `docs/…`) and commit
+  there without waiting to be asked.
+- When the work is done, push and open a pull request to `main`. Merge only after the user has tested it and
+  said so.
+
 ## Layout
 
 `src/Core` (`Ludex.Core`, shared) · `src/FlowLauncher` · `src/CommandPalette` · `raycast` (TypeScript, independent).
