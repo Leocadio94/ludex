@@ -4,7 +4,7 @@
   "Name": "Ludex",
   "Description": "Launch installed games and open their save, config or install folders",
   "Author": "Gabriel Leocádio",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "MinimumAppVersion": "2.0.0",
   "Language": "csharp",
   "Website": "https://github.com/Leocadio94/ludex",
