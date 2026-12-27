@@ -53,6 +53,7 @@ How it fits together: [docs/architecture.md](docs/architecture.md), [docs/decisi
 - **Command Palette**: the `[Guid]` in `Ludex.cs` must match the CLSID in `Package.appxmanifest` (twice);
   `Deploy.0` entries in `Ludex.sln` are required for "Deploy" to exist; its `Directory.Build.props` /
   `Directory.Packages.props` stay inside `src/CommandPalette` so x64/ARM64 and central package versions don't leak.
+- **Command Palette `GamesPage` filters itself**: as a plain `ListPage` the host would also fuzzy-match subtitles.
 - **Command Palette feedback**: `ExtensionHost` status messages and toasts are invisible from the home page; use
   `RefreshPage` for progress and `CommandResult.ShowToast` for one-off messages.
 - **Changelogs**: every user-visible change updates `CHANGELOG.md` and the affected launcher's own

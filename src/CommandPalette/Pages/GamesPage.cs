@@ -8,9 +8,10 @@ using static Ludex.Core.Texts;
 
 namespace Ludex;
 
-internal sealed partial class GamesPage : ListPage
+internal sealed partial class GamesPage : DynamicListPage
 {
     private readonly LudexApp _app;
+    private string _search = string.Empty;
 
     public GamesPage(LudexApp app)
     {
@@ -28,6 +29,13 @@ internal sealed partial class GamesPage : ListPage
 
     private void Refresh() => RaiseItemsChanged();
 
+    // The page filters itself because the host also searches subtitles: see docs/architecture.md.
+    public override void UpdateSearchText(string oldSearch, string newSearch)
+    {
+        _search = newSearch.Trim();
+        RaiseItemsChanged();
+    }
+
     public override IListItem[] GetItems()
     {
         var catalog = _app.Catalog;
@@ -42,7 +50,7 @@ internal sealed partial class GamesPage : ListPage
                 .OrderByDescending(g => _app.Usage.CountFor(g.Slug))
                 .ThenBy(g => g.Name, StringComparer.OrdinalIgnoreCase);
 
-        return ordered.Select(GameItem).ToArray();
+        return Fuzzy.Filter(_search, ordered).Select(GameItem).ToArray();
     }
 
     private ListItem StatusItem(GameCatalog catalog)

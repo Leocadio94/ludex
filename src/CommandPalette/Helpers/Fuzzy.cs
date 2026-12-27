@@ -1,13 +1,28 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Ludex.Core;
 
 namespace Ludex;
 
 /// <summary>
-/// Subsequence matcher for "Search all games". The toolkit's own fuzzy matcher is internal, and
+/// Subsequence matcher for the game searches. The toolkit's own fuzzy matcher is internal, and
 /// the manifest has ~14k names to scan per keystroke, so this is a plain single pass.
 /// </summary>
 internal static class Fuzzy
 {
+    /// <summary>Games whose database or store name matches, best first; all of them for a blank query.</summary>
+    public static IEnumerable<GameWithPaths> Filter(string query, IEnumerable<GameWithPaths> games)
+    {
+        if (string.IsNullOrWhiteSpace(query)) return games;
+
+        return games
+            .Select(game => (Game: game, Score: Math.Max(Score(query, game.Name), Score(query, game.DetectedName))))
+            .Where(match => match.Score > 0)
+            .OrderByDescending(match => match.Score)
+            .Select(match => match.Game);
+    }
+
     /// <returns>0 when the query does not match; higher is better.</returns>
     public static int Score(string query, string target)
     {

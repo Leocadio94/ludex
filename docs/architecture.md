@@ -160,6 +160,8 @@ Front end over the same Core; pages mirror the Flow routes (`GamesPage` → `Gam
   project, which `dotnet sln add` omits.
 - Release publishes trimmed/AOT, so anything added to Core must stay trim-safe (source-generated JSON only).
 - The toolkit's fuzzy matcher is internal; `Helpers/Fuzzy.cs` is ours.
+- `GamesPage` is a `DynamicListPage` that filters by database and store name. In a plain `ListPage` the host also
+  fuzzy-searches the subtitle, so "ender" matched `installed as "Sea of Stars: Sunset Edition"`.
 - Command Palette has no usage ranking inside extension pages, so "most used first" is `UsageTracker`
   (launch / open folder), unlike Flow's `AddSelectedCount`.
 - Settings are the toolkit's `JsonSettingsManager`; `SettingsManager.ApplyTo` copies them into `Ludex.Core.Settings`.
